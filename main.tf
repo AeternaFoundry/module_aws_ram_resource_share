@@ -14,5 +14,13 @@ resource "aws_ram_resource_share" "ram_resource_shares" {
       retain_sharing_on_account_leave_organization = resource_share_configuration.value.retain_sharing_on_account_leave_organization
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
